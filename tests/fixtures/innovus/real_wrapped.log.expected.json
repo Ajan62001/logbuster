@@ -1,0 +1,276 @@
+{
+  "events": [
+    {
+      "body": "Cadence Innovus(TM) Implementation System.",
+      "command_context": null,
+      "line_no": 2,
+      "line_span": [
+        2,
+        2
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:07:15      0s] Cadence Innovus(TM) Implementation System.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "Version:\tv16.12-s051_1, built Wed Aug 17 12:18:54 PDT 2016",
+      "command_context": null,
+      "line_no": 3,
+      "line_span": [
+        3,
+        3
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:07:15      0s] Version:\tv16.12-s051_1, built Wed Aug 17 12:18:54 PDT 2016",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Date:\t\tWed Apr 26 02:07:15 2017",
+      "command_context": null,
+      "line_no": 4,
+      "line_span": [
+        4,
+        4
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:07:15      0s] Date:\t\tWed Apr 26 02:07:15 2017",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": "2017-04-26T02:07:15",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "MMMC transition support version v31-84",
+      "command_context": null,
+      "line_no": 5,
+      "line_span": [
+        5,
+        5
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:07:16      1s] **INFO:  MMMC transition support version v31-84",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": null,
+      "tags": [],
+      "timestamp": "2017-04-26T02:07:16",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> init_design",
+      "command_context": "init_design",
+      "line_no": 6,
+      "line_span": [
+        6,
+        6
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:07:53     38s] <CMD> init_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": "2017-04-26T02:07:53",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Global 'timing_disable_backward_compatible_mmmc_mode' has become obsolete.",
+      "command_context": "init_design",
+      "line_no": 7,
+      "line_span": [
+        7,
+        7
+      ],
+      "message_id": "GLOBAL-100",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:08:07     52s] **WARN: (GLOBAL-100):\tGlobal 'timing_disable_backward_compatible_mmmc_mode' has become obsolete.",
+      "severity": "WARN",
+      "severity_raw": "**WARN",
+      "stage": "init",
+      "tags": [],
+      "timestamp": "2017-04-26T02:08:07",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "The LEF via 'M2_M1' has been defined and found in the database.",
+      "command_context": "init_design",
+      "line_no": 8,
+      "line_span": [
+        8,
+        8
+      ],
+      "message_id": "IMPLF-223",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:08:07     52s] **ERROR: (IMPLF-223):\tThe LEF via 'M2_M1' has been defined and found in the database.",
+      "severity": "ERROR",
+      "severity_raw": "**ERROR",
+      "stage": "init",
+      "tags": [],
+      "timestamp": "2017-04-26T02:08:07",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Type 'man IMPLF-223' for more detail.",
+      "command_context": "init_design",
+      "line_no": 9,
+      "line_span": [
+        9,
+        9
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:08:07     52s] Type 'man IMPLF-223' for more detail.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": "2017-04-26T02:08:07",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> placeDesign",
+      "command_context": "placeDesign",
+      "line_no": 10,
+      "line_span": [
+        10,
+        10
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:09:30    135s] <CMD> placeDesign",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": "2017-04-26T02:09:30",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> routeDesign",
+      "command_context": "routeDesign",
+      "line_no": 11,
+      "line_span": [
+        11,
+        11
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:11:00    225s] <CMD> routeDesign",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "routing",
+      "tags": [],
+      "timestamp": "2017-04-26T02:11:00",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "*** Message Summary: 60 warning(s), 4 error(s)",
+      "command_context": "routeDesign",
+      "line_no": 12,
+      "line_span": [
+        12,
+        12
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:12:16    301s] *** Message Summary: 60 warning(s), 4 error(s)",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "routing",
+      "tags": [],
+      "timestamp": "2017-04-26T02:12:16",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "--- Ending \"Innovus\" (totcpu=0:00:23.1, real=0:05:01, mem=532.4M) ---",
+      "command_context": "routeDesign",
+      "line_no": 13,
+      "line_span": [
+        13,
+        13
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "[04/26 02:12:16    301s] --- Ending \"Innovus\" (totcpu=0:00:23.1, real=0:05:01, mem=532.4M) ---",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "routing",
+      "tags": [],
+      "timestamp": "2017-04-26T02:12:16",
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    }
+  ],
+  "sections": [
+    {
+      "detect_score": 1.0,
+      "events": 12,
+      "line_range": [
+        2,
+        13
+      ],
+      "low_confidence": false,
+      "parser": "InnovusParser",
+      "summary": {
+        "completion_seen": true,
+        "events": 12,
+        "likely_crashed": false,
+        "stages_missing": [
+          "floorplan",
+          "power_planning",
+          "cts",
+          "signoff"
+        ],
+        "stages_seen": [
+          "init",
+          "placement",
+          "routing"
+        ],
+        "tool": "innovus",
+        "truncated": false,
+        "version": "16.12-s051_1"
+      },
+      "tool": "innovus"
+    }
+  ]
+}

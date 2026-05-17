@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logbuster"
+version = "0.1.0"
+description = "Log Agent: parser + clustering + enrichment + analysis + storage + retrieval + orchestration (v0.1)."
+requires-python = ">=3.10"
+# Core (parser) is pure stdlib. Clustering uses Drain3 when present and a
+# built-in stdlib fallback miner when not — so Drain3 is optional.
+dependencies = []
+
+[project.optional-dependencies]
+clustering = ["drain3>=0.9.11"]
+
+[tool.setuptools]
+packages = ["logbuster", "logbuster.parsers", "logbuster.clustering",
+            "logbuster.enrichment", "logbuster.analysis", "logbuster.storage",
+            "logbuster.retrieval", "logbuster.orchestration"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

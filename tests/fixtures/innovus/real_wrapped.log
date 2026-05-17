@@ -1,0 +1,13 @@
+[04/26 02:07:15      0s]
+[04/26 02:07:15      0s] Cadence Innovus(TM) Implementation System.
+[04/26 02:07:15      0s] Version:	v16.12-s051_1, built Wed Aug 17 12:18:54 PDT 2016
+[04/26 02:07:15      0s] Date:		Wed Apr 26 02:07:15 2017
+[04/26 02:07:16      1s] **INFO:  MMMC transition support version v31-84
+[04/26 02:07:53     38s] <CMD> init_design
+[04/26 02:08:07     52s] **WARN: (GLOBAL-100):	Global 'timing_disable_backward_compatible_mmmc_mode' has become obsolete.
+[04/26 02:08:07     52s] **ERROR: (IMPLF-223):	The LEF via 'M2_M1' has been defined and found in the database.
+[04/26 02:08:07     52s] Type 'man IMPLF-223' for more detail.
+[04/26 02:09:30    135s] <CMD> placeDesign
+[04/26 02:11:00    225s] <CMD> routeDesign
+[04/26 02:12:16    301s] *** Message Summary: 60 warning(s), 4 error(s)
+[04/26 02:12:16    301s] --- Ending "Innovus" (totcpu=0:00:23.1, real=0:05:01, mem=532.4M) ---

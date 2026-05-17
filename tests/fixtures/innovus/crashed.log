@@ -1,0 +1,7 @@
+#  Cadence Innovus(R) Implementation System.
+#  Version: v21.13-s100_1, built Mon Aug 14 10:22:01 2023
+innovus 1> init_design
+**INFO: (IMPSP-1100): Design top loaded; libraries linked.
+innovus 2> place_design
+**INFO: Placement started.
+**FATAL: (IMPSP-9001): Out of memory while building placement database.

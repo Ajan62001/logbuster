@@ -1,0 +1,29 @@
+#  -----------------------------------------------------------------
+#  Cadence Innovus(R) Implementation System.
+#  Version: v21.13-s100_1, built Mon Aug 14 10:22:01 2023
+#  -----------------------------------------------------------------
+innovus 1> set_db init_design_settings true
+**INFO: (IMPSP-1001): Reading netlist top.v
+innovus 2> init_design
+**INFO: (IMPSP-1100): Design top loaded; libraries linked.
+innovus 3> floorPlan -site core -r 0.9 0.7 5 5 5 5
+**INFO: Floorplan created.
+innovus 4> addRing -nets {VDD VSS} -width 1.0
+**WARN: (ENCSP-1100): Net scan_en has no driver in the current view.
+    Continuing without a driver; downstream timing may be optimistic.
+innovus 5> place_design
+**INFO: Placement effort set to high.
+**ERROR: (IMPSP-2034): Cell U1234 overlaps with blockage BLK_A.
+    while executing
+"place_design"
+    invoked from within
+"run_flow place"
+innovus 6> ccopt_design
+**WARN: Clock tree latency exceeds target by 12ps.
+innovus 7> routeDesign
+**INFO: Routing completed with 0 DRC violations.
+innovus 8> timeDesign -postRoute
+**INFO: Setup TNS = 0.0 ns, WNS = 0.0 ns.
+innovus 9> exit
+Ending 'innovus' (totcpu): real time 00:42:11  CPU time: 00:39:55
+*** Cadence(R) Innovus(R) Implementation System ending ...

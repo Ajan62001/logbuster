@@ -1,0 +1,517 @@
+{
+  "events": [
+    {
+      "body": "#  -----------------------------------------------------------------",
+      "command_context": null,
+      "line_no": 1,
+      "line_span": [
+        1,
+        1
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  -----------------------------------------------------------------",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "#  Cadence Innovus(R) Implementation System.",
+      "command_context": null,
+      "line_no": 2,
+      "line_span": [
+        2,
+        2
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  Cadence Innovus(R) Implementation System.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "#  Version: v21.13-s100_1, built Mon Aug 14 10:22:01 2023",
+      "command_context": null,
+      "line_no": 3,
+      "line_span": [
+        3,
+        3
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  Version: v21.13-s100_1, built Mon Aug 14 10:22:01 2023",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "#  -----------------------------------------------------------------",
+      "command_context": null,
+      "line_no": 4,
+      "line_span": [
+        4,
+        4
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  -----------------------------------------------------------------",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 1> set_db init_design_settings true",
+      "command_context": "set_db",
+      "line_no": 5,
+      "line_span": [
+        5,
+        5
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 1> set_db init_design_settings true",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Reading netlist top.v",
+      "command_context": "set_db",
+      "line_no": 6,
+      "line_span": [
+        6,
+        6
+      ],
+      "message_id": "IMPSP-1001",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: (IMPSP-1001): Reading netlist top.v",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 2> init_design",
+      "command_context": "init_design",
+      "line_no": 7,
+      "line_span": [
+        7,
+        7
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 2> init_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Design top loaded; libraries linked.",
+      "command_context": "init_design",
+      "line_no": 8,
+      "line_span": [
+        8,
+        8
+      ],
+      "message_id": "IMPSP-1100",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: (IMPSP-1100): Design top loaded; libraries linked.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 3> floorPlan -site core -r 0.9 0.7 5 5 5 5",
+      "command_context": "floorPlan",
+      "line_no": 9,
+      "line_span": [
+        9,
+        9
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 3> floorPlan -site core -r 0.9 0.7 5 5 5 5",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "floorplan",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Floorplan created.",
+      "command_context": "floorPlan",
+      "line_no": 10,
+      "line_span": [
+        10,
+        10
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: Floorplan created.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "floorplan",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 4> addRing -nets {VDD VSS} -width 1.0",
+      "command_context": "addRing",
+      "line_no": 11,
+      "line_span": [
+        11,
+        11
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 4> addRing -nets {VDD VSS} -width 1.0",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "power_planning",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Net scan_en has no driver in the current view.",
+      "command_context": "addRing",
+      "line_no": 12,
+      "line_span": [
+        12,
+        13
+      ],
+      "message_id": "ENCSP-1100",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**WARN: (ENCSP-1100): Net scan_en has no driver in the current view.\n    Continuing without a driver; downstream timing may be optimistic.",
+      "severity": "WARN",
+      "severity_raw": "**WARN",
+      "stage": "power_planning",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 5> place_design",
+      "command_context": "place_design",
+      "line_no": 14,
+      "line_span": [
+        14,
+        14
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 5> place_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Placement effort set to high.",
+      "command_context": "place_design",
+      "line_no": 15,
+      "line_span": [
+        15,
+        15
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: Placement effort set to high.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Cell U1234 overlaps with blockage BLK_A.",
+      "command_context": "place_design",
+      "line_no": 16,
+      "line_span": [
+        16,
+        20
+      ],
+      "message_id": "IMPSP-2034",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**ERROR: (IMPSP-2034): Cell U1234 overlaps with blockage BLK_A.\n    while executing\n\"place_design\"\n    invoked from within\n\"run_flow place\"",
+      "severity": "ERROR",
+      "severity_raw": "**ERROR",
+      "stage": "placement",
+      "tags": [
+        "trace"
+      ],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 6> ccopt_design",
+      "command_context": "ccopt_design",
+      "line_no": 21,
+      "line_span": [
+        21,
+        21
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 6> ccopt_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "cts",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Clock tree latency exceeds target by 12ps.",
+      "command_context": "ccopt_design",
+      "line_no": 22,
+      "line_span": [
+        22,
+        22
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**WARN: Clock tree latency exceeds target by 12ps.",
+      "severity": "WARN",
+      "severity_raw": "**WARN",
+      "stage": "cts",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 7> routeDesign",
+      "command_context": "routeDesign",
+      "line_no": 23,
+      "line_span": [
+        23,
+        23
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 7> routeDesign",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "routing",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Routing completed with 0 DRC violations.",
+      "command_context": "routeDesign",
+      "line_no": 24,
+      "line_span": [
+        24,
+        24
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: Routing completed with 0 DRC violations.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "routing",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 8> timeDesign -postRoute",
+      "command_context": "timeDesign",
+      "line_no": 25,
+      "line_span": [
+        25,
+        25
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 8> timeDesign -postRoute",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Setup TNS = 0.0 ns, WNS = 0.0 ns.",
+      "command_context": "timeDesign",
+      "line_no": 26,
+      "line_span": [
+        26,
+        26
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: Setup TNS = 0.0 ns, WNS = 0.0 ns.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 9> exit",
+      "command_context": "exit",
+      "line_no": 27,
+      "line_span": [
+        27,
+        27
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 9> exit",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Ending 'innovus' (totcpu): real time 00:42:11  CPU time: 00:39:55",
+      "command_context": "exit",
+      "line_no": 28,
+      "line_span": [
+        28,
+        28
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Ending 'innovus' (totcpu): real time 00:42:11  CPU time: 00:39:55",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "*** Cadence(R) Innovus(R) Implementation System ending ...",
+      "command_context": "exit",
+      "line_no": 29,
+      "line_span": [
+        29,
+        29
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "*** Cadence(R) Innovus(R) Implementation System ending ...",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    }
+  ],
+  "sections": [
+    {
+      "detect_score": 1.0,
+      "events": 24,
+      "line_range": [
+        1,
+        29
+      ],
+      "low_confidence": false,
+      "parser": "InnovusParser",
+      "summary": {
+        "completion_seen": true,
+        "events": 24,
+        "likely_crashed": false,
+        "stages_missing": [],
+        "stages_seen": [
+          "cts",
+          "floorplan",
+          "init",
+          "placement",
+          "power_planning",
+          "routing",
+          "signoff"
+        ],
+        "tool": "innovus",
+        "truncated": false,
+        "version": "21.13-s100_1"
+      },
+      "tool": "innovus"
+    }
+  ]
+}

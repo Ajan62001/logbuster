@@ -1,0 +1,176 @@
+{
+  "events": [
+    {
+      "body": "#  Cadence Innovus(R) Implementation System.",
+      "command_context": null,
+      "line_no": 1,
+      "line_span": [
+        1,
+        1
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  Cadence Innovus(R) Implementation System.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "#  Version: v21.13-s100_1, built Mon Aug 14 10:22:01 2023",
+      "command_context": null,
+      "line_no": 2,
+      "line_span": [
+        2,
+        2
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  Version: v21.13-s100_1, built Mon Aug 14 10:22:01 2023",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 1> init_design",
+      "command_context": "init_design",
+      "line_no": 3,
+      "line_span": [
+        3,
+        3
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 1> init_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Design top loaded; libraries linked.",
+      "command_context": "init_design",
+      "line_no": 4,
+      "line_span": [
+        4,
+        4
+      ],
+      "message_id": "IMPSP-1100",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: (IMPSP-1100): Design top loaded; libraries linked.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "innovus 2> place_design",
+      "command_context": "place_design",
+      "line_no": 5,
+      "line_span": [
+        5,
+        5
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 2> place_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Placement started.",
+      "command_context": "place_design",
+      "line_no": 6,
+      "line_span": [
+        6,
+        6
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: Placement started.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    },
+    {
+      "body": "Out of memory while building placement database.",
+      "command_context": "place_design",
+      "line_no": 7,
+      "line_span": [
+        7,
+        7
+      ],
+      "message_id": "IMPSP-9001",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**FATAL: (IMPSP-9001): Out of memory while building placement database.",
+      "severity": "FATAL",
+      "severity_raw": "**FATAL",
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "21.13-s100_1"
+    }
+  ],
+  "sections": [
+    {
+      "detect_score": 1.0,
+      "events": 7,
+      "line_range": [
+        1,
+        7
+      ],
+      "low_confidence": false,
+      "parser": "InnovusParser",
+      "summary": {
+        "completion_seen": false,
+        "events": 7,
+        "likely_crashed": true,
+        "stages_missing": [
+          "floorplan",
+          "power_planning",
+          "cts",
+          "routing",
+          "signoff"
+        ],
+        "stages_seen": [
+          "init",
+          "placement"
+        ],
+        "tool": "innovus",
+        "truncated": false,
+        "version": "21.13-s100_1"
+      },
+      "tool": "innovus"
+    }
+  ]
+}

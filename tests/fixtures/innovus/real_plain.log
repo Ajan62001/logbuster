@@ -1,0 +1,22 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2016 Cadence Design Systems, Inc. All rights reserved worldwide.
+Version:	v16.12-s051_1, built Wed Aug 17 12:18:54 PDT 2016
+Date:		Wed Apr 26 02:07:15 2017
+**INFO:  MMMC transition support version v31-84
+<CMD> init_design
+**WARN: (GLOBAL-100):	Global 'timing_disable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.
+**WARN: (IMPLF-119):	LAYER 'nwell' has been found in the database. Its content except ANTENNA* data will be ignored.
+**ERROR: (IMPLF-223):	The LEF via 'M2_M1' has been defined and found in the database.
+Type 'man IMPLF-223' for more detail.
+<CMD> floorPlan -site core
+Info:	Effort level is set to standard.
+<CMD> placeDesign
+<CMD> clockDesign -specFile cts.spec
+<CMD> routeDesign
+<CMD> optDesign -postRoute
++--------+----------------+
+|  Layer |     Created    |
++--------+----------------+
+*** Message Summary: 60 warning(s), 4 error(s)
+--- Ending "Innovus" (totcpu=0:00:23.1, real=0:05:01, mem=532.4M) ---

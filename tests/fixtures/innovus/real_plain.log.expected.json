@@ -1,0 +1,418 @@
+{
+  "events": [
+    {
+      "body": "Cadence Innovus(TM) Implementation System.",
+      "command_context": null,
+      "line_no": 2,
+      "line_span": [
+        2,
+        2
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Cadence Innovus(TM) Implementation System.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "Copyright 2016 Cadence Design Systems, Inc. All rights reserved worldwide.",
+      "command_context": null,
+      "line_no": 3,
+      "line_span": [
+        3,
+        3
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Copyright 2016 Cadence Design Systems, Inc. All rights reserved worldwide.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "Version:\tv16.12-s051_1, built Wed Aug 17 12:18:54 PDT 2016",
+      "command_context": null,
+      "line_no": 4,
+      "line_span": [
+        4,
+        4
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Version:\tv16.12-s051_1, built Wed Aug 17 12:18:54 PDT 2016",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Date:\t\tWed Apr 26 02:07:15 2017",
+      "command_context": null,
+      "line_no": 5,
+      "line_span": [
+        5,
+        5
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Date:\t\tWed Apr 26 02:07:15 2017",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "MMMC transition support version v31-84",
+      "command_context": null,
+      "line_no": 6,
+      "line_span": [
+        6,
+        6
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO:  MMMC transition support version v31-84",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> init_design",
+      "command_context": "init_design",
+      "line_no": 7,
+      "line_span": [
+        7,
+        7
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "<CMD> init_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Global 'timing_disable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.",
+      "command_context": "init_design",
+      "line_no": 8,
+      "line_span": [
+        8,
+        8
+      ],
+      "message_id": "GLOBAL-100",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**WARN: (GLOBAL-100):\tGlobal 'timing_disable_backward_compatible_mmmc_mode' has become obsolete. It will be removed in the next release.",
+      "severity": "WARN",
+      "severity_raw": "**WARN",
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "LAYER 'nwell' has been found in the database. Its content except ANTENNA* data will be ignored.",
+      "command_context": "init_design",
+      "line_no": 9,
+      "line_span": [
+        9,
+        9
+      ],
+      "message_id": "IMPLF-119",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**WARN: (IMPLF-119):\tLAYER 'nwell' has been found in the database. Its content except ANTENNA* data will be ignored.",
+      "severity": "WARN",
+      "severity_raw": "**WARN",
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "The LEF via 'M2_M1' has been defined and found in the database.",
+      "command_context": "init_design",
+      "line_no": 10,
+      "line_span": [
+        10,
+        10
+      ],
+      "message_id": "IMPLF-223",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**ERROR: (IMPLF-223):\tThe LEF via 'M2_M1' has been defined and found in the database.",
+      "severity": "ERROR",
+      "severity_raw": "**ERROR",
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Type 'man IMPLF-223' for more detail.",
+      "command_context": "init_design",
+      "line_no": 11,
+      "line_span": [
+        11,
+        11
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Type 'man IMPLF-223' for more detail.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> floorPlan -site core",
+      "command_context": "floorPlan",
+      "line_no": 12,
+      "line_span": [
+        12,
+        12
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "<CMD> floorPlan -site core",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "floorplan",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "Effort level is set to standard.",
+      "command_context": "floorPlan",
+      "line_no": 13,
+      "line_span": [
+        13,
+        13
+      ],
+      "message_id": null,
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "Info:\tEffort level is set to standard.",
+      "severity": "INFO",
+      "severity_raw": "Info:",
+      "stage": "floorplan",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> placeDesign",
+      "command_context": "placeDesign",
+      "line_no": 14,
+      "line_span": [
+        14,
+        14
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "<CMD> placeDesign",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> clockDesign -specFile cts.spec",
+      "command_context": "clockDesign",
+      "line_no": 15,
+      "line_span": [
+        15,
+        15
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "<CMD> clockDesign -specFile cts.spec",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "cts",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> routeDesign",
+      "command_context": "routeDesign",
+      "line_no": 16,
+      "line_span": [
+        16,
+        16
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "<CMD> routeDesign",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "routing",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "<CMD> optDesign -postRoute",
+      "command_context": "optDesign",
+      "line_no": 17,
+      "line_span": [
+        17,
+        17
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "<CMD> optDesign -postRoute",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "",
+      "command_context": "optDesign",
+      "line_no": 18,
+      "line_span": [
+        18,
+        20
+      ],
+      "message_id": null,
+      "parser_confidence": 0.6,
+      "parser_name": "InnovusParser",
+      "raw_text": "+--------+----------------+\n|  Layer |     Created    |\n+--------+----------------+",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [
+        "table"
+      ],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "*** Message Summary: 60 warning(s), 4 error(s)",
+      "command_context": "optDesign",
+      "line_no": 21,
+      "line_span": [
+        21,
+        21
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "*** Message Summary: 60 warning(s), 4 error(s)",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    },
+    {
+      "body": "--- Ending \"Innovus\" (totcpu=0:00:23.1, real=0:05:01, mem=532.4M) ---",
+      "command_context": "optDesign",
+      "line_no": 22,
+      "line_span": [
+        22,
+        22
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "--- Ending \"Innovus\" (totcpu=0:00:23.1, real=0:05:01, mem=532.4M) ---",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "signoff",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "16.12-s051_1"
+    }
+  ],
+  "sections": [
+    {
+      "detect_score": 1.0,
+      "events": 19,
+      "line_range": [
+        2,
+        22
+      ],
+      "low_confidence": false,
+      "parser": "InnovusParser",
+      "summary": {
+        "completion_seen": true,
+        "events": 19,
+        "likely_crashed": false,
+        "stages_missing": [
+          "power_planning"
+        ],
+        "stages_seen": [
+          "cts",
+          "floorplan",
+          "init",
+          "placement",
+          "routing",
+          "signoff"
+        ],
+        "tool": "innovus",
+        "truncated": false,
+        "version": "16.12-s051_1"
+      },
+      "tool": "innovus"
+    }
+  ]
+}

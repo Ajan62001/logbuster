@@ -1,0 +1,332 @@
+{
+  "events": [
+    {
+      "body": "2024-03-11 08:00:00 INFO  flow wrapper starting RTL-to-GDS",
+      "command_context": null,
+      "line_no": 1,
+      "line_span": [
+        1,
+        1
+      ],
+      "message_id": null,
+      "parser_confidence": 0.3,
+      "parser_name": "GenericParser",
+      "raw_text": "2024-03-11 08:00:00 INFO  flow wrapper starting RTL-to-GDS",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": "2024-03-11T08:00:00",
+      "tool": "generic",
+      "tool_version": null
+    },
+    {
+      "body": "2024-03-11 08:00:01 INFO  running synthesis stage (external tool)",
+      "command_context": null,
+      "line_no": 2,
+      "line_span": [
+        2,
+        2
+      ],
+      "message_id": null,
+      "parser_confidence": 0.3,
+      "parser_name": "GenericParser",
+      "raw_text": "2024-03-11 08:00:01 INFO  running synthesis stage (external tool)",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": "2024-03-11T08:00:01",
+      "tool": "generic",
+      "tool_version": null
+    },
+    {
+      "body": "2024-03-11 08:00:02 WARNING  synthesis reported 3 unconstrained ports",
+      "command_context": null,
+      "line_no": 3,
+      "line_span": [
+        3,
+        3
+      ],
+      "message_id": null,
+      "parser_confidence": 0.3,
+      "parser_name": "GenericParser",
+      "raw_text": "2024-03-11 08:00:02 WARNING  synthesis reported 3 unconstrained ports",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": "2024-03-11T08:00:02",
+      "tool": "generic",
+      "tool_version": null
+    },
+    {
+      "body": "2024-03-11 08:00:03 INFO  synthesis stage complete, handing off to P&R",
+      "command_context": null,
+      "line_no": 4,
+      "line_span": [
+        4,
+        4
+      ],
+      "message_id": null,
+      "parser_confidence": 0.3,
+      "parser_name": "GenericParser",
+      "raw_text": "2024-03-11 08:00:03 INFO  synthesis stage complete, handing off to P&R",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": "2024-03-11T08:00:03",
+      "tool": "generic",
+      "tool_version": null
+    },
+    {
+      "body": "#  -----------------------------------------------------------------",
+      "command_context": null,
+      "line_no": 5,
+      "line_span": [
+        5,
+        5
+      ],
+      "message_id": null,
+      "parser_confidence": 0.3,
+      "parser_name": "GenericParser",
+      "raw_text": "#  -----------------------------------------------------------------",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "generic",
+      "tool_version": null
+    },
+    {
+      "body": "#  Cadence Innovus(R) Implementation System.",
+      "command_context": null,
+      "line_no": 6,
+      "line_span": [
+        6,
+        6
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  Cadence Innovus(R) Implementation System.",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": null
+    },
+    {
+      "body": "#  Version: v22.10-s044_1, built Tue Jan 09 12:00:00 2024",
+      "command_context": null,
+      "line_no": 7,
+      "line_span": [
+        7,
+        7
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  Version: v22.10-s044_1, built Tue Jan 09 12:00:00 2024",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "#  -----------------------------------------------------------------",
+      "command_context": null,
+      "line_no": 8,
+      "line_span": [
+        8,
+        8
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "#  -----------------------------------------------------------------",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": null,
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "innovus 1> init_design",
+      "command_context": "init_design",
+      "line_no": 9,
+      "line_span": [
+        9,
+        9
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 1> init_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "Design core loaded; libraries linked.",
+      "command_context": "init_design",
+      "line_no": 10,
+      "line_span": [
+        10,
+        10
+      ],
+      "message_id": "IMPSP-1100",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**INFO: (IMPSP-1100): Design core loaded; libraries linked.",
+      "severity": "INFO",
+      "severity_raw": "**INFO",
+      "stage": "init",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "innovus 2> place_design",
+      "command_context": "place_design",
+      "line_no": 11,
+      "line_span": [
+        11,
+        11
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 2> place_design",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "Placement failed: insufficient site rows.",
+      "command_context": "place_design",
+      "line_no": 12,
+      "line_span": [
+        12,
+        12
+      ],
+      "message_id": "IMPSP-2034",
+      "parser_confidence": 1.0,
+      "parser_name": "InnovusParser",
+      "raw_text": "**ERROR: (IMPSP-2034): Placement failed: insufficient site rows.",
+      "severity": "ERROR",
+      "severity_raw": "**ERROR",
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "innovus 3> exit",
+      "command_context": "exit",
+      "line_no": 13,
+      "line_span": [
+        13,
+        13
+      ],
+      "message_id": null,
+      "parser_confidence": 0.9,
+      "parser_name": "InnovusParser",
+      "raw_text": "innovus 3> exit",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    },
+    {
+      "body": "Ending 'innovus' (totcpu): real time 00:05:00  CPU time: 00:04:30",
+      "command_context": "exit",
+      "line_no": 14,
+      "line_span": [
+        14,
+        14
+      ],
+      "message_id": null,
+      "parser_confidence": 0.7,
+      "parser_name": "InnovusParser",
+      "raw_text": "Ending 'innovus' (totcpu): real time 00:05:00  CPU time: 00:04:30",
+      "severity": "UNKNOWN",
+      "severity_raw": null,
+      "stage": "placement",
+      "tags": [],
+      "timestamp": null,
+      "tool": "innovus",
+      "tool_version": "22.10-s044_1"
+    }
+  ],
+  "sections": [
+    {
+      "detect_score": 0.5,
+      "events": 5,
+      "line_range": [
+        1,
+        5
+      ],
+      "low_confidence": false,
+      "parser": "GenericParser",
+      "summary": {
+        "events": 5,
+        "tool": "generic",
+        "version": null
+      },
+      "tool": "generic"
+    },
+    {
+      "detect_score": 0.6,
+      "events": 9,
+      "line_range": [
+        6,
+        14
+      ],
+      "low_confidence": true,
+      "parser": "InnovusParser",
+      "summary": {
+        "completion_seen": true,
+        "events": 9,
+        "likely_crashed": false,
+        "stages_missing": [
+          "floorplan",
+          "power_planning",
+          "cts",
+          "routing",
+          "signoff"
+        ],
+        "stages_seen": [
+          "init",
+          "placement"
+        ],
+        "tool": "innovus",
+        "truncated": false,
+        "version": "22.10-s044_1"
+      },
+      "tool": "innovus"
+    }
+  ]
+}

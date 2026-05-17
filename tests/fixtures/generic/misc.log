@@ -1,0 +1,9 @@
+2024-03-11 09:15:02 INFO  Starting nightly job runner pid=4821
+2024-03-11 09:15:03 DEBUG  loaded config from /etc/runner.yaml
+2024-03-11 09:15:04 WARNING  disk usage at 81% on /scratch
+2024-03-11 09:16:40 ERROR  (DB-204): connection to metadata store timed out
+    retrying in 5s (attempt 1/3)
+    retrying in 5s (attempt 2/3)
+Note: degraded mode active, results may be incomplete
+2024-03-11 09:18:00 INFO  job finished with status=partial
+plain line with no severity and no timestamp at all

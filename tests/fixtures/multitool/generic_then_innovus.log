@@ -1,0 +1,14 @@
+2024-03-11 08:00:00 INFO  flow wrapper starting RTL-to-GDS
+2024-03-11 08:00:01 INFO  running synthesis stage (external tool)
+2024-03-11 08:00:02 WARNING  synthesis reported 3 unconstrained ports
+2024-03-11 08:00:03 INFO  synthesis stage complete, handing off to P&R
+#  -----------------------------------------------------------------
+#  Cadence Innovus(R) Implementation System.
+#  Version: v22.10-s044_1, built Tue Jan 09 12:00:00 2024
+#  -----------------------------------------------------------------
+innovus 1> init_design
+**INFO: (IMPSP-1100): Design core loaded; libraries linked.
+innovus 2> place_design
+**ERROR: (IMPSP-2034): Placement failed: insufficient site rows.
+innovus 3> exit
+Ending 'innovus' (totcpu): real time 00:05:00  CPU time: 00:04:30

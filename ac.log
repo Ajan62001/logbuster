@@ -1,0 +1,400 @@
+# Log Analysis Report
+
+**File:** innovus_log/innovus.log3
+**Tool:** innovus 16.12-s051_1
+**Run date:** 2026-05-16T12:44:00
+**Stages detected:** init, floorplan, power_planning, placement, signoff, routing, cts
+**Stages completed:** none/unknown
+**Stages missing completion:** none/unknown
+
+## Summary
+
+- 0 high-confidence findings
+- 0 medium-confidence findings
+- 21 tentative findings
+- 2 potential issues not investigated (budget exhausted)
+
+## Tentative Findings
+
+### F-002: Duplicate VIA definitions in LEF files
+**Stage:** init  
+**Severity:** ERROR  
+**Evidence:** lines 60-107
+
+The tool detected duplicate VIA definitions in your LEF files, leading to errors and warnings.
+
+**Hypothesis:** There are duplicate VIA definitions in the LEF files being used, causing Innovus to ignore some of them.
+
+**Suggested actions:**
+1. Review the LEF files for any duplicate VIA definitions, especially 'M2_M1'.
+2. Ensure that each VIA definition is unique across all LEF files.
+3. Check if there are multiple instances of the same LEF file being included.
+
+**Knowledge base references:** none
+
+---
+
+### F-011: Duplicate VIA definitions in LEF files
+**Stage:** init  
+**Severity:** ERROR  
+**Evidence:** lines 60-107
+
+The tool found duplicate VIA definitions in your LEF files, which are causing errors and warnings.
+
+**Hypothesis:** There are duplicate VIA definitions in the LEF files being used, leading to ignored definitions and errors.
+
+**Suggested actions:**
+1. Review the LEF files for duplicate VIA definitions 'M2_M1' and ensure they are unique.
+2. Check for any other potential duplicates in the LEF files that might be causing issues.
+
+**Knowledge base references:** none
+*(follow-up of F-002)*
+
+---
+
+### F-005: Layer Syntax Error in Route Type Command
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2323
+
+The error indicates that the layer specified in the create_route_type command does not match any existing objects in the design.
+
+**Hypothesis:** The issue arises from a mismatch between the layer name used in the 'create_route_type' command and the actual layers defined in the design.
+
+**Suggested actions:**
+1. Verify that all layer names used in the 'create_route_type' command match exactly with those defined in the design.
+2. Check for any typos or case sensitivity issues in the layer name specified.
+
+**Knowledge base references:** none
+
+---
+
+### F-006: Route Type Object Missing
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2341
+
+The error indicates that 'default_route_type_nonleaf' is not a valid route type in your design.
+
+**Hypothesis:** 'default_route_type_nonleaf' was likely never defined or created in the design, leading to this error.
+
+**Suggested actions:**
+1. Verify if 'default_route_type_nonleaf' has been defined in your design.
+2. Check for typos and ensure correct naming conventions are used.
+3. Review the creation of route types in your Innovus script.
+
+**Knowledge base references:** none
+
+---
+
+### F-007: Route Type Configuration Issue
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2357
+
+The error indicates that the 'route_type' property was set with an invalid value, likely due to a misconfiguration in the design.
+
+**Hypothesis:** The issue arises from setting the 'route_type' property with an invalid name ('default_route_type_nonleaf'), which does not exist in the design.
+
+**Suggested actions:**
+1. Verify that the route type 'default_route_type_nonleaf' exists in your design and is correctly defined.
+2. Check the command 'set_ccopt_property' for any typos or incorrect references to the route type name.
+
+**Knowledge base references:** none
+
+---
+
+### F-008: Invalid Layer Specified
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2341
+
+The specified layer for the route type is invalid, causing multiple errors during CTS.
+
+**Hypothesis:** The value '-top_preferred_layer' used in 'create_route_type' does not match any valid object in the design.
+
+**Suggested actions:**
+1. Verify that the layer name '-top_preferred_layer' exists in your design.
+2. Check the spelling and case sensitivity of the layer name.
+3. Review the command specification for 'create_route_type' to ensure all arguments are correct.
+
+**Knowledge base references:** none
+
+---
+
+### F-009: Route Type Definition Issue
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2357
+
+The error indicates that 'default_route_type_nonleaf' is not a valid route type in your design.
+
+**Hypothesis:** 'default_route_type_nonleaf' was likely never defined or incorrectly referenced, leading to the conversion failure and subsequent errors.
+
+**Suggested actions:**
+1. Verify that 'default_route_type_nonleaf' is correctly defined in your design.
+2. Check for typos or incorrect naming conventions in the route type definition.
+
+**Knowledge base references:** none
+
+---
+
+### F-015: Invalid Layer Specified
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2341
+
+The error indicates that the layer specified for -top_preferred_layer is invalid, causing the CTS stage to fail.
+
+**Hypothesis:** The value '-top_preferred_layer' does not correspond to any valid layer in the design database.
+
+**Suggested actions:**
+1. Verify that all layers used in the 'create_route_type' command exist in your design database.
+2. Check the spelling and capitalization of the layer name '-top_preferred_layer'.
+3. Review the design database for any missing or incorrectly named layers.
+
+**Knowledge base references:** none
+*(follow-up of F-005)*
+
+---
+
+### F-016: Syntax Error in Route Type Command
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2323
+
+The error indicates a syntax issue with the 'create_route_type' command, specifically related to the 'layer' argument.
+
+**Hypothesis:** The layer name specified in the create_route_type command does not exist in the design database.
+
+**Suggested actions:**
+1. Verify that all layers used in the create_route_type command are correctly defined and present in the design database.
+2. Check for typos or incorrect naming conventions in the layer names used in the command.
+
+**Knowledge base references:** none
+*(follow-up of F-005)*
+
+---
+
+### F-017: Layer name mismatch in route type creation
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2323
+
+The error indicates that the layer name specified for 'create_route_type' does not exist in the design.
+
+**Hypothesis:** There is a typo or incorrect layer name used in the 'create_route_type' command at line 2312.
+
+**Suggested actions:**
+1. Verify the layer name spelling and existence in the design database.
+2. Check for any recent changes to the layer names or design updates.
+
+**Knowledge base references:** none
+*(follow-up of F-006)*
+
+---
+
+### F-018: Layer Type Mismatch in Route Type Command
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2323
+
+The error indicates that the layer type specified in the 'create_route_type' command does not match any existing objects in the design.
+
+**Hypothesis:** There is a mismatch between the layer type specified in the 'create_route_type' command and the actual layers defined in the design.
+
+**Suggested actions:**
+1. Verify that the layer types used in the 'create_route_type' command exist in the design.
+2. Check for typos or incorrect spelling of layer names in the command.
+
+**Knowledge base references:** none
+*(follow-up of F-006)*
+
+---
+
+### F-019: Route Type Mismatch
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2357
+
+The error indicates that the value 'default_route_type_nonleaf' cannot be converted to a compatible type for route_type.
+
+**Hypothesis:** The issue arises because 'default_route_type_nonleaf' is not recognized as an existing route_type object in the design.
+
+**Suggested actions:**
+1. Verify that 'default_route_type_nonleaf' is correctly defined and exists in your design.
+2. Check for typos or incorrect naming conventions in the definition of this route type.
+
+**Knowledge base references:** none
+*(follow-up of F-007)*
+
+---
+
+### F-020: Syntax Error in Route Type Command
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2323
+
+The error suggests a syntax issue with the 'create_route_type' command, specifically related to an invalid layer name.
+
+**Hypothesis:** The issue arises from using an incorrect or non-existent layer name in the 'create_route_type' command.
+
+**Suggested actions:**
+1. Verify that all layer names used in the 'create_route_type' command exist in your design.
+2. Check for typos or incorrect formatting in the layer name specified in line 2312.
+
+**Knowledge base references:** none
+*(follow-up of F-007)*
+
+---
+
+### F-021: Layer name mismatch in route type creation
+**Stage:** cts  
+**Severity:** ERROR  
+**Evidence:** lines 2312-2323
+
+The error indicates that the layer name specified in the 'create_route_type' command does not exist in the design.
+
+**Hypothesis:** The issue arises from a misspelling or incorrect naming of the layer used in the 'create_route_type' command.
+
+**Suggested actions:**
+1. Verify the spelling and existence of the layer name specified in line 2312.
+2. Cross-reference the layer names defined in your design with the one used in the command.
+
+**Knowledge base references:** none
+*(follow-up of F-009)*
+
+---
+
+### F-003: Missing library attribute definitions
+**Stage:** init  
+**Severity:** WARN  
+**Evidence:** lines 131-182
+
+The Innovus tool is warning about missing 'fanout_load' and 'max_fanout' attributes in cell definitions, which could lead to errors.
+
+**Hypothesis:** The issue arises from incomplete or outdated library files that do not define required attributes like 'fanout_load'.
+
+**Suggested actions:**
+1. Verify the completeness of your library files by checking if all necessary attributes are defined for each pin in the cell definitions.
+2. Update to the latest version of the library files, as some attributes may have been deprecated or moved to a different location.
+3. Review the cell 'AND2X1' and ensure that all required attributes are correctly specified.
+
+**Knowledge base references:** none
+
+---
+
+### F-012: Library Attribute Missing for AND2X1 Cell
+**Stage:** init  
+**Severity:** WARN  
+**Evidence:** lines 134-182
+
+The 'max_fanout' attribute is missing from the library definition for the output pin 'Y' of the cell 'AND2X1', causing a warning.
+
+**Hypothesis:** 'max_fanout' attribute is not defined in the library file for the AND2X1 cell, leading to the warning.
+
+**Suggested actions:**
+1. Check the library file '/package/eda/cells/OSU/v2.7/cadence/lib/ami05/s' for the 'AND2X1' cell definition and ensure that all required attributes are included.
+2. Review the attribute definitions in the library to make sure there are no missing or incorrectly defined attributes.
+
+**Knowledge base references:** none
+*(follow-up of F-003)*
+
+---
+
+### F-004: Placement Issues Causing Connectivity Errors
+**Stage:** placement  
+**Severity:** WARN  
+**Evidence:** lines 486-511
+
+The placement stage is encountering connectivity issues due to unplaced terms and instances.
+
+**Hypothesis:** Unplaced terms and instances are causing connectivity warnings during the placement stage.
+
+**Suggested actions:**
+1. Review the placement report for any unplaced cells or nets.
+2. Check if there are any design constraints preventing proper placement.
+
+**Knowledge base references:** none
+
+---
+
+### F-010: Unplaced terms and instances causing connectivity issues
+**Stage:** placement  
+**Severity:** WARN  
+**Evidence:** lines 486-511
+
+The placement stage is encountering nets with unplaced or uplaced terms/instances, which could be due to missing scan chains or improper net connections.
+
+**Hypothesis:** The issue likely stems from nets having unplaced or uplaced terms/instances, possibly due to missing scan chain specifications or improper net connections.
+
+**Suggested actions:**
+1. Verify that all necessary scan chains are specified and traced in the design.
+2. Check for any unplaced instances or terms connected to nets in lines 507-3770.
+
+**Knowledge base references:** none
+*(follow-up of F-001)*
+
+---
+
+### F-013: No scan chain specified
+**Stage:** placement  
+**Severity:** WARN  
+**Evidence:** lines 484-502
+
+The placement process encountered a warning due to an unspecified scan chain, which may affect post-silicon testability.
+
+**Hypothesis:** The issue arises because the cell <LIBCELL> does not have a defined scan chain, leading to the warning.
+
+**Suggested actions:**
+1. Verify that all cells in your design, particularly <LIBCELL>, are correctly configured with scan chains.
+2. Review the cell library files for any missing or incorrectly specified scan chain definitions.
+
+**Knowledge base references:** none
+*(follow-up of F-004)*
+
+---
+
+### F-014: Unplaced terms and connectivity issues
+**Stage:** placement  
+**Severity:** WARN  
+**Evidence:** lines 486-511
+
+The placement stage is encountering nets with unplaced terms or connections to unplaced instances.
+
+**Hypothesis:** There are unplaced terms in the design that are causing connectivity issues, as indicated by the warnings about nets having unplaced terms.
+
+**Suggested actions:**
+1. Review the netlist for any unplaced terms and ensure they have valid placements.
+2. Check if there are any unplaced instances connected to these nets and place them accordingly.
+
+**Knowledge base references:** none
+*(follow-up of F-004)*
+
+---
+
+### F-001: Signoff Run Stopped Due to Missing Process Node
+**Stage:** signoff  
+**Severity:** UNKNOWN  
+**Evidence:** lines 3824-3824
+
+The signoff run stopped due to a missing process node setting, which is required for accurate extraction.
+
+**Hypothesis:** The Innovus signoff run halted because the process node was not set using 'setDesignMode -process <process node>' before extraction.
+
+**Suggested actions:**
+1. Run 'setDesignMode -process <process node>' prior to extraction.
+2. Check if any previous commands affected the design mode setting.
+
+**Knowledge base references:** none
+
+---
+
+## Investigation Notes
+
+- Total templates: 634
+- Templates enriched: 11
+- Templates skipped by triage: 623
+- LLM calls made: 23
+- Wall time: 0.0s
+- Note: knowledge base is empty — confidence scoring reduced (§12)
