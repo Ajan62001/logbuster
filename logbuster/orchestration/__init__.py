@@ -37,8 +37,10 @@ from .config import (BudgetConfig, Config, ConfigError, LLMSettings,
                      LoggingConfig, OrchKBConfig, PipelineConfig, load_config)
 from .llm import LLMResult, OrchestratedLLMClient, ping_model
 from .oplog import OpLog, RedactingFormatter
+from .agent_loop import AgentLoop, LoopOutcome
 from .pipeline import (PHASE_PREFLIGHT, PHASE_RENDER, PHASE_VECTOR, Pipeline,
                        PipelineResult, PreflightError, target_prompt_hash)
+from .seeding import Seeder, priority_score, target_identity
 
 __all__ = [
     # config (§3)
@@ -65,4 +67,10 @@ __all__ = [
     "PHASE_PREFLIGHT",
     "PHASE_VECTOR",
     "PHASE_RENDER",
+    # agent loop + causal seeding (§9.2 / §3.1)
+    "AgentLoop",
+    "LoopOutcome",
+    "Seeder",
+    "priority_score",
+    "target_identity",
 ]

@@ -10,12 +10,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .causality import SEV_RANK as _SEV_RANK
+from .causality import build_causal_graph
+from .causality import chain_summary as _chain_summary
+from .causality import order_key as _order_key
 from .memory import FileMeta
 from .schema import Confidence, Finding
-
-# §10.3 ordering key part 1.
-_SEV_RANK = {"FATAL": 0, "ERROR": 1, "WARN": 2, "NOTE": 3,
-             "INFO": 4, "DEBUG": 5, "UNKNOWN": 6}
 
 
 @dataclass
@@ -32,26 +32,34 @@ class ReportStats:
     notes: list[str] = field(default_factory=list)   # §12 caveats
 
 
-def _order_key(f: Finding, stage_order: dict[str, int]) -> tuple:
-    # §10.3: severity, then stage order (initial stages first), then
-    # finding_id (insertion order — ids are zero-padded so lexical == order).
-    return (_SEV_RANK.get(f.severity, 99),
-            stage_order.get(f.stage, len(stage_order)),
-            f.finding_id)
+@dataclass(frozen=True)
+class _RootAnnot:
+    """The §15.3 per-finding root-cause annotations the renderer threads
+    through each finding block — one value instead of two parallel dicts."""
+    backref: dict            # finding_id -> its root finding_id
+    weak_root: dict          # root finding_id -> is-weak-temporal-only
 
 
-def _fmt_finding(f: Finding) -> str:
+def _fmt_finding(f: Finding, annot: _RootAnnot | None = None) -> str:
     lr = (f"lines {f.line_range[0]}-{f.line_range[1]}"
           if f.line_range else "n/a")
     out = [f"### {f.finding_id}: {f.title or '(untitled)'}",
            f"**Stage:** {f.stage}  ",
            f"**Severity:** {f.severity}  ",
-           f"**Evidence:** {lr}",
-           "",
-           f.summary or "(no summary)",
-           "",
-           f"**Hypothesis:** {f.hypothesis}",
-           ""]
+           f"**Evidence:** {lr}"]
+    rid = annot.backref.get(f.finding_id) if annot else None
+    if rid:
+        if annot.weak_root.get(rid):
+            out.append(f"*(likely related to {rid} — "
+                       f"see Root Cause Summary)*")
+        else:
+            out.append(f"*(downstream of {rid} — "
+                       f"see Root Cause Summary)*")
+    out += ["",
+            f.summary or "(no summary)",
+            "",
+            f"**Hypothesis:** {f.hypothesis}",
+            ""]
     out.append("**Suggested actions:**")
     for i, a in enumerate(f.suggested_actions, 1):
         out.append(f"{i}. {a}")
@@ -71,14 +79,68 @@ def _fmt_finding(f: Finding) -> str:
 
 
 def _section(title: str, findings: list[Finding],
-             stage_order: dict[str, int]) -> list[str]:
+             stage_order: dict[str, int],
+             annot: _RootAnnot | None = None) -> list[str]:
     if not findings:
         return []
     body = [f"## {title}", ""]
     for f in sorted(findings, key=lambda x: _order_key(x, stage_order)):
-        body.append(_fmt_finding(f))
+        body.append(_fmt_finding(f, annot))
         body.append("")
     return body
+
+
+def _root_cause_section(graph, by_id: dict) -> list[str]:
+    """§15.3: deterministic Root Cause Summary, rendered from the causal
+    graph (never the LLM). Always present so the report stays byte-stable."""
+    L = ["## Root Cause Summary", ""]
+    if not graph.chains:
+        L += ["- No causal chains detected; findings appear independent.",
+              "", "---", ""]
+        return L
+    independent = [n for n in graph.nodes if n.role == "independent"]
+    in_chains, n_chains, n_indep = _chain_summary(graph)
+    cw = "chain" if n_chains == 1 else "chains"
+    head = f"{in_chains} findings organized into {n_chains} causal {cw}"
+    if independent:
+        iw = "finding stands" if n_indep == 1 else "findings stand"
+        head += f"; {n_indep} {iw} alone"
+    L += [head + ".", ""]
+
+    root_members = {n.finding_id: set(n.member_finding_ids)
+                    for n in graph.nodes}
+    for c in graph.chains:
+        root = by_id[c.root_finding_id]
+        title = (f"Likely root cause (weak temporal link): "
+                 if c.weak else "Probable root cause: ")
+        L += [f"### {title}{root.finding_id} — "
+              f"{root.title or '(untitled)'}",
+              "",
+              f"**Confidence:** {root.confidence.value.upper()}  ",
+              f"**Stage:** {root.stage}  ",
+              f"**Chain:** {' → '.join(c.ordered_finding_ids)}"
+              + ("  (weak temporal link)" if c.weak else "")]
+        # Exclude *every* member the root node absorbed (near-dupes), not
+        # just the root id, so the listed ids match symptom_count exactly.
+        rm = root_members.get(c.root_finding_id, {c.root_finding_id})
+        syms = [m for m in c.member_finding_ids if m not in rm]
+        tail = f" ({', '.join(syms)})" if syms else ""
+        L += [f"**Downstream symptoms:** {c.symptom_count}{tail}", ""]
+        verb = ("are temporally related to (proximity only)"
+                if c.weak else "are downstream of")
+        L += [f"{root.finding_id} is the earliest finding in this chain; "
+              f"the remaining finding(s) {verb} it.", ""]
+
+    if independent:
+        L += ["### Independent findings", ""]
+        for node in independent:
+            f = by_id[node.finding_id]
+            L.append(f"- {f.finding_id} ({f.stage}/{f.severity}): "
+                     f"{f.title or f.hypothesis[:80]} — no causal link "
+                     f"established.")
+        L.append("")
+    L += ["---", ""]
+    return L
 
 
 def render_report(findings: list[Finding], meta: FileMeta,
@@ -86,6 +148,10 @@ def render_report(findings: list[Finding], meta: FileMeta,
     """Render `report.md` (§10.2). Deterministic for a given input."""
     stats = stats or ReportStats()
     stage_order = {s: i for i, s in enumerate(meta.stages_detected)}
+    graph = build_causal_graph(findings, stage_order)
+    by_id = {f.finding_id: f for f in findings}
+    annot = _RootAnnot(graph.backref,
+                       {c.root_finding_id: c.weak for c in graph.chains})
 
     buckets: dict[Confidence, list[Finding]] = {
         Confidence.HIGH: [], Confidence.MEDIUM: [],
@@ -117,18 +183,23 @@ def render_report(findings: list[Finding], meta: FileMeta,
         f"- {stats.skipped_targets} potential issues not investigated "
         f"(budget exhausted)",
     ]
+    if graph.chains:
+        n_in, n_chains, n_indep = _chain_summary(graph)
+        L.append(f"- {n_in} findings organized into {n_chains} "
+                 f"causal chain(s) ({n_indep} independent)")
     if buckets[Confidence.UNKNOWN]:
         L.append(f"- {len(buckets[Confidence.UNKNOWN])} inconclusive "
                  f"(looked, but too little to say)")
     L.append("")
+    L += _root_cause_section(graph, by_id)
 
     # §6.3: HIGH/MEDIUM prominent, LOW → "Tentative", UNKNOWN de-emphasized.
     L += _section("High Confidence Findings",
-                  buckets[Confidence.HIGH], stage_order)
+                  buckets[Confidence.HIGH], stage_order, annot)
     L += _section("Medium Confidence Findings",
-                  buckets[Confidence.MEDIUM], stage_order)
+                  buckets[Confidence.MEDIUM], stage_order, annot)
     L += _section("Tentative Findings",
-                  buckets[Confidence.LOW], stage_order)
+                  buckets[Confidence.LOW], stage_order, annot)
 
     if buckets[Confidence.UNKNOWN]:
         L += ["## Inconclusive", ""]

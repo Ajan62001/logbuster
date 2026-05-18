@@ -182,6 +182,26 @@ def test_stage_g5_queries(tmp_path):
     assert [s.stage_name for s in miss] == ["route"]
 
 
+def test_first_severe_event_per_stage(tmp_path):
+    # The events-derived smoking gun: works with NO ``stages`` rollup (the
+    # production reality the causal seeder depends on). Earliest WARN+ per
+    # stage, stages by first-failure line, NULL stage bucketed last.
+    d = _dao(tmp_path)
+    d.insert_events([
+        _ev(1, Severity.INFO, stage="place"),
+        _ev(4, Severity.WARN, stage="place"),       # earliest severe @ place
+        _ev(7, Severity.ERROR, stage="place"),
+        _ev(9, Severity.ERROR, stage="route"),      # earliest severe @ route
+        _ev(12, Severity.FATAL, stage="route"),
+        _ev(2, Severity.INFO, stage="route"),
+        _ev(15, Severity.ERROR, stage=None),        # NULL bucket → last
+    ])
+    out = d.first_severe_event_per_stage()
+    assert [(e.stage, e.line_no) for e in out] == [
+        ("place", 4), ("route", 9), (None, 15)]
+    assert d.stages_missing_completion() == []      # rollup unpopulated
+
+
 def test_upsert_stage_validation_tripwire(tmp_path):
     bad = Stage(stage_name="s", sequence_index=0, event_count=1,
                 error_count=2)             # error+warn exceeds event_count

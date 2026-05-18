@@ -19,6 +19,8 @@ from .config import (AnalysisConfig, ConfidenceConfig, ContextConfig,
 from .confidence import (apply_backing_cap, clamp_to_ceiling,
                          compute_confidence, explain_confidence)
 from .context import BuiltContext, build_context, estimate_tokens
+from .causality import (CausalChain, CausalEdge, CausalGraph, CausalNode,
+                        build_causal_graph)
 from .debug import DebugRecord, DebugTrace, LLMCall, render_debug
 from .followups import generate_followups
 from .layer import AnalysisLayer, AnalysisResult
@@ -75,6 +77,11 @@ __all__ = [
     "generate_followups",
     "render_report",
     "ReportStats",
+    "build_causal_graph",
+    "CausalGraph",
+    "CausalNode",
+    "CausalEdge",
+    "CausalChain",
     "render_debug",
     "DebugTrace",
     "DebugRecord",

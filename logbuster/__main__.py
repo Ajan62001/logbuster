@@ -41,7 +41,7 @@ from .enrichment import EnrichmentConfig, EnrichmentLayer, EnrichmentStatus
 # (in-memory DAOs, stand-in seeder) — kept working verbatim so the README
 # examples and the suite are unchanged; the orchestrated path is the one to
 # use for a real end-to-end run.
-_ORCH_SUBCOMMANDS = {"run", "continue", "clean"}
+_ORCH_SUBCOMMANDS = {"run", "continue", "clean", "ask", "chat"}
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -49,6 +49,9 @@ from .schema import (EPISODIC_DDL, EPISODIC_INDEXES, PHASE_NONE, PHASES,
 
 _WARN_PLUS = {Severity.WARN, Severity.ERROR, Severity.FATAL}
 _ERROR_SEVS = (Severity.ERROR.value, Severity.FATAL.value)
+# String projection of _WARN_PLUS for SQL `IN` binds; derived (not re-listed)
+# so it cannot drift from the set. sorted() keeps it deterministic.
+_WARN_PLUS_SEVS = tuple(sorted(s.value for s in _WARN_PLUS))
 _NO_RAW_SEVS = {Severity.INFO.value, Severity.DEBUG.value}
 
 
@@ -521,6 +524,28 @@ class EpisodicDAO(EpisodicMemory):
                 "ORDER BY sequence_index").fetchall():
             r = self._c.execute(
                 "SELECT * FROM events WHERE event_id=?", (eid,)).fetchone()
+            if r is not None:
+                out.append(self._row_to_event(r))
+        return out
+
+    def first_severe_event_per_stage(self) -> list[Event]:
+        """The events-derived smoking gun per stage — the causal seeder's
+        signal when the ``stages`` rollup is unpopulated (orchestration leaves
+        it empty by decision, so ``first_warning_per_stage`` returns nothing
+        on a real run). For each distinct ``events.stage``, the earliest
+        WARN/ERROR/FATAL event by ``line_no`` (``_WARN_PLUS`` — the same
+        "severe enough to be the smoking gun" notion ``stage_summary`` uses);
+        stages ordered by that first-failure line, a NULL stage bucketed last.
+        Deterministic; at most one event per stage."""
+        rows = self._c.execute(
+            "SELECT stage, MIN(line_no) AS ml FROM events "
+            "WHERE severity IN (?,?,?) GROUP BY stage "
+            "ORDER BY (stage IS NULL), ml",
+            _WARN_PLUS_SEVS).fetchall()
+        out: list[Event] = []
+        for _stage, ln in rows:
+            r = self._c.execute(
+                "SELECT * FROM events WHERE line_no=?", (ln,)).fetchone()
             if r is not None:
                 out.append(self._row_to_event(r))
         return out

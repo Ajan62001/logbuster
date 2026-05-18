@@ -21,6 +21,8 @@ import argparse
 import json
 import sys
 
+from ..interaction import (ANSWER_PROMPT_VERSION, ChatError,
+                           build_chat_engine, new_session_id)
 from .config import ConfigError, load_config
 from .oplog import OpLog
 from .pipeline import Pipeline, PreflightError
@@ -99,6 +101,16 @@ def main(argv: list[str] | None = None) -> int:
     _common(c)
     c.add_argument("--force", action="store_true")
 
+    a = sub.add_parser("ask",
+                       help="one grounded question about an analyzed log")
+    _common(a)
+    a.add_argument("question", nargs="+",
+                   help="the question (quoting optional)")
+
+    ch = sub.add_parser("chat",
+                        help="interactive Q&A REPL over an analyzed log")
+    _common(ch)
+
     cl = sub.add_parser("clean", help="maintenance")
     cl.add_argument("--sessions", action="store_true",
                     help="clear all saved sessions (§7.4)")
@@ -125,6 +137,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     oplog = OpLog(cfg.logging)
+
+    if args.cmd in ("ask", "chat"):
+        return _chat_cmd(args, cfg, oplog)
+
     pipe = Pipeline(
         args.logfile, cfg, oplog,
         force=getattr(args, "force", False),
@@ -160,6 +176,95 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n{result.pending_targets} target(s) pending — "
               f"`logbuster continue {args.logfile}` to resume (§7.1)")
     return 0
+
+
+def _answer_json(sid: str, question: str, ans) -> dict:
+    rid = ans.context.retrieved_ids
+    return {
+        "session_id": sid,
+        "question": question,
+        "answer": ans.text,
+        "used_llm": ans.used_llm,
+        "ok": ans.ok,
+        "model": ans.model,
+        "empty": ans.context.empty,
+        "answer_prompt_version": ANSWER_PROMPT_VERSION,
+        "retrieved": {
+            "template_ids": rid.template_ids,
+            "event_lines": rid.event_lines,
+            "kb_refs": rid.kb_refs,
+        },
+    }
+
+
+def _save_chat_session(cfg, sid: str, logfile: str, engine) -> None:
+    """Persist a session manifest (§7.4 cap reused). Best-effort: a chat
+    answer must not be lost to a manifest-write failure."""
+    try:
+        save_session(cfg, sid, {
+            "kind": "chat",
+            "logfile": logfile,
+            "turns": [{"role": t.role, "content": t.content,
+                       "ts": t.ts} for t in engine.history],
+        })
+    except OSError:
+        pass
+
+
+def _chat_cmd(args, cfg, oplog) -> int:
+    """`ask` (one-shot) / `chat` (REPL). The Interaction layer over an
+    already-analyzed ``<logfile>.db`` + ``.vec``; never runs the pipeline."""
+    sid = args.session or new_session_id()
+    try:
+        engine = build_chat_engine(
+            args.logfile, cfg, oplog=oplog, session_id=sid,
+            allow_no_llm=args.allow_no_llm)
+    except ChatError as e:
+        print(f"chat unavailable: {e}", file=sys.stderr)
+        return 2
+
+    try:
+        if args.cmd == "ask":
+            question = " ".join(args.question).strip()
+            ans = engine.ask(question)
+            if args.json:
+                json.dump(_answer_json(sid, question, ans), sys.stdout,
+                          indent=2, default=str)
+                sys.stdout.write("\n")
+            else:
+                print(ans.text)
+                if not ans.used_llm and ans.error:
+                    print(f"\n[note: {ans.error}]", file=sys.stderr)
+            if args.session:
+                _save_chat_session(cfg, sid, args.logfile, engine)
+            return 0
+
+        # chat: interactive REPL.
+        print(f"logbuster chat — session {sid}")
+        print("Ask about the analyzed log. :q or Ctrl-D to exit.\n")
+        while True:
+            try:
+                line = input("> ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                break
+            if not line:
+                continue
+            if line in (":q", ":quit", ":exit"):
+                break
+            try:
+                ans = engine.ask(line)
+            except ValueError:
+                continue
+            print(f"\n{ans.text}\n")
+            if not ans.used_llm and ans.error:
+                print(f"[note: {ans.error}]\n", file=sys.stderr)
+        if args.session:
+            _save_chat_session(cfg, sid, args.logfile, engine)
+        print(f"(session {sid})")
+        return 0
+    finally:
+        engine.close()
 
 
 def _human(r) -> None:

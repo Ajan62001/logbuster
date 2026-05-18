@@ -20,18 +20,20 @@ their own ``last_phase_completed`` values if true mid-phase resume of a
 multi-GB ``.vec`` build is ever needed (a v2 streaming concern, §11).
 
 **DECISION — seeding & stages.** Deciding *what* to investigate is the
-(unwritten) agent loop's job (§12). The pipeline reuses the same explicit
-stand-in seeder the shipped ``__main__`` documents, but reads it from the
-DAO's §7 agent-seed surface so it works identically on a fresh run and on a
-resumed/continued one. No shipped layer produces ``Stage`` rollups, so v1
-leaves ``stages`` empty and the analysis layer reads stage context from the
-``events.stage`` column via ``EpisodicDAO``'s documented fallback.
+agent loop's job (§12). The pipeline delegates it to
+:class:`orchestration.seeding.Seeder` — a deterministic causal triage that
+works identically on a fresh run and a resumed/continued one — and drives it
+through :class:`orchestration.agent_loop.AgentLoop` (global follow-up dedup +
+budget, §9.2/§7.1). No shipped layer produces ``Stage`` rollups, so v1 leaves
+``stages`` empty; the seeder derives stage/temporal signals from the
+``events.stage`` column (``first_severe_event_per_stage``) and the analysis
+layer reads stage context the same way.
 
-**DECISION — priority_score stand-in.** Storage's ``store_finding`` requires
-the agent-doc R2 ``priority_score`` (a number). The agent doc is unwritten;
-:func:`_standin_priority` is a deterministic kind+confidence placeholder,
-the same honest-stand-in stance the seeder takes — never a guess dressed as
-the real ranker.
+**DECISION — priority_score.** Storage's ``store_finding`` requires the
+agent-doc R2 ``priority_score`` (a number). It is now the real,
+single-sourced :func:`orchestration.seeding.priority_score` (kind + severity
++ confidence + temporal position) — the same function that orders the seed
+queue, so "most important first" means one thing everywhere.
 """
 
 from __future__ import annotations
@@ -40,8 +42,8 @@ import hashlib
 import os
 from dataclasses import dataclass, field
 
-from ..analysis import (AnalysisLayer, AnalysisResult, FindingKind,
-                        FindingStatus, ReportStats, SchemaError, Target)
+from ..analysis import (AnalysisLayer, FindingKind, ReportStats,
+                        SchemaError, Target)
 from ..clustering import ClusteringLayer
 from ..driver import FileParser
 from ..enrichment import EnrichmentStatus
@@ -51,21 +53,17 @@ from ..retrieval import (HashingEmbedder, InMemoryRetrievalMemory,
 from ..storage import (EpisodicDAO, ProceduralDAO, SemanticDAO, StorageError,
                        build_knowledge_db)
 from ..storage.episodic import sha256_file
+from .agent_loop import AgentLoop
 from .config import LAYER_ANALYSIS, LAYER_ENRICHMENT, Config
 from .llm import OrchestratedLLMClient, ping_model
 from .oplog import OpLog
+from .seeding import Seeder, priority_score
 
 # Phase 0 (no DB) and the two idempotent post-steps — distinct from Storage's
 # four committed PHASES (the documented phase-mapping DECISION above).
 PHASE_PREFLIGHT = "preflight"
 PHASE_VECTOR = "vector"
 PHASE_RENDER = "render"
-
-_KIND_WEIGHT = {
-    FindingKind.FATAL_EVENT: 9, FindingKind.MISSING_COMPLETION: 8,
-    FindingKind.ERROR_CASCADE: 8, FindingKind.REPEATED_ERROR: 6,
-    FindingKind.FIRST_STAGE_WARNING: 5, FindingKind.GENERIC_ISSUE: 4,
-}
 
 
 class PreflightError(Exception):
@@ -87,12 +85,6 @@ def target_prompt_hash(target: Target, prompt_version: str,
              target.stage, target.line_no, target.message_id,
              target.triggered_by_finding_id, prompt_version, model)
     return hashlib.sha256(repr(parts).encode()).hexdigest()[:32]
-
-
-def _standin_priority(finding) -> float:
-    """Agent-doc R2 ``priority_score`` stand-in (see module docstring)."""
-    return float(_KIND_WEIGHT.get(finding.kind, 4)
-                 + finding.confidence.rank)
 
 
 @dataclass
@@ -423,68 +415,62 @@ class Pipeline:
                               model_name=cfg.llm.model_for(LAYER_ANALYSIS))
         pv = cfg.analysis.prompt_version
 
+        model = cfg.llm.model_for(LAYER_ANALYSIS)
         if self.continue_run:
-            queue = dao.load_pending_targets(self.session_id)
+            seeds = dao.load_pending_targets(self.session_id)
             self.log.info("continue: %d pending target(s) reloaded",
-                          len(queue))
+                          len(seeds))
         elif self._seed_override is not None:
-            queue = list(self._seed_override)
+            seeds = list(self._seed_override)
             self.log.info("seeded %d target(s) (injected agent seam)",
-                          len(queue))
+                          len(seeds))
         else:
-            queue = self._seed_targets()
-            self.log.info("seeded %d target(s) (agent-loop stand-in)",
-                          len(queue))
+            seeds = Seeder(dao, cfg).seed()
+            self.log.info("seeded %d target(s) (causal seeder)", len(seeds))
 
-        results: list[AnalysisResult] = []
-        cap = cfg.budget.max_findings
-        produced = 0
-        while queue:
-            if layer.halted:                    # §8.4 — LLM died mid-run
-                break
-            if cap and produced >= cap:         # §7.1 budget exhaustion
-                break
-            target = queue.pop(0)
-            ph = target_prompt_hash(target, pv,
-                                    cfg.llm.model_for(LAYER_ANALYSIS))
-            # §5.2: the analyze phase checks the finding cache per target
-            # *before building the prompt*. --force bypasses (§5.2).
-            cached = proc.get_finding_cache(ph, pv, force=self.force)
-            if cached is not None:
-                dao.audit("finding_cache_hit",
-                          {"prompt_hash": ph, "kind": target.kind.value},
-                          self.session_id)
-                self.result.finding_cache_hits += 1
-                results.append(AnalysisResult(FindingStatus.OK, target,
-                                              cached))
-                self._store(dao, cached, target, ph)
-                produced += 1
-                continue
-            res = layer.analyze(target)
-            results.append(res)
-            if res.status is FindingStatus.OK and res.finding is not None:
-                proc.put_finding_cache(ph, res.finding)
-                self._store(dao, res.finding, target, ph)
-                produced += 1
-                queue.extend(res.followups)     # §9.3 bounds the depth
+        # total_lines is invariant post-parse; read it once here rather than
+        # re-running the unindexed MAX(line_end) scan per stored finding.
+        total_lines = dao.total_lines()
 
+        # §5.2: the loop checks the finding cache per target *before*
+        # building the prompt; --force bypasses. Effects (audit/store) stay
+        # the pipeline's, injected as callbacks — the loop owns only control
+        # flow (queue, global dedup, budget).
+        def _ph(t):
+            return target_prompt_hash(t, pv, model)
+
+        def _hit(t, ph):
+            dao.audit("finding_cache_hit",
+                      {"prompt_hash": ph, "kind": t.kind.value},
+                      self.session_id)
+
+        def _ok(finding, t, ph):
+            self._store(dao, finding, t, ph, total_lines)
+
+        loop = AgentLoop(
+            layer, finding_cache=proc, prompt_hash_fn=_ph,
+            prompt_version=pv, on_cache_hit=_hit, on_finding_ok=_ok,
+            max_findings=cfg.budget.max_findings, force=self.force)
+        outcome = loop.run(seeds)
         proc.close()
-        # §7.1: a non-empty queue (budget exhausted *or* layer halted) is
+
+        # §7.1: a non-empty remainder (budget exhausted *or* layer halted) is
         # persisted and analyze is left *uncommitted*, so `continue`/rerun
         # re-enters this phase and drains it. A drained queue commits the
         # phase and clears any prior remainder.
-        self.result.findings = sum(
-            1 for r in results if r.status is FindingStatus.OK)
-        self.result.halted = layer.halted
-        if queue or layer.halted:
+        self.result.findings = outcome.findings_ok
+        self.result.finding_cache_hits += outcome.cache_hits
+        self.result.halted = outcome.halted
+        queue = outcome.remaining
+        if queue or outcome.halted:
             saved = dao.save_pending_targets(queue, self.session_id)
             self.result.pending_targets = saved
             self._mark("analyze", "stopped",
                        f"{self.result.findings} findings, {saved} pending "
-                       f"({'halted' if layer.halted else 'budget'})")
+                       f"({'halted' if outcome.halted else 'budget'})")
             self.log.phase("analyze", findings=self.result.findings,
                            pending=saved,
-                           halted=layer.halted)
+                           halted=outcome.halted)
         else:
             dao.clear_pending_targets(self.session_id)
             dao.mark_phase_completed("analyze")
@@ -493,18 +479,25 @@ class Pipeline:
                        f"{self.result.finding_cache_hits} cache hits")
             self.log.phase("analyze", findings=self.result.findings,
                            cache_hits=self.result.finding_cache_hits)
-        self._results = results
+        self._results = outcome.results
         for a in layer.audit[-20:]:
             self.log.debug("analyze: %s", a)
 
-    def _store(self, dao, finding, target: Target, ph: str) -> None:
+    def _store(self, dao, finding, target: Target, ph: str,
+               total_lines: int) -> None:
         """Persist a finding through the DAO. A finding that cannot be
         anchored to evidence (§4.6 tripwire) is kept in the report but not
         stored — degrade, don't abort the run for one un-anchorable result
         (this is the analyze-phase boundary's call, not a storage fault)."""
+        lr = finding.line_range
+        score = priority_score(
+            kind=finding.kind, severity=finding.severity,
+            confidence_rank=finding.confidence.rank,
+            line_no=(lr[0] if lr else None),
+            total_lines=total_lines)
         try:
             dao.store_finding(
-                finding, priority_score=_standin_priority(finding),
+                finding, priority_score=score,
                 primary_event_id=target.primary_event_id,
                 primary_template_id=target.primary_template_id,
                 created_by="rca_pipeline", prompt_hash=ph,
@@ -512,29 +505,6 @@ class Pipeline:
         except SchemaError as e:
             self.log.warn("finding %s not persisted (%s)",
                           finding.finding_id, e)
-
-    def _seed_targets(self) -> list[Target]:
-        """Agent-loop stand-in (see module docstring), read from the DAO's
-        §7 agent-seed surface so it is identical fresh or resumed."""
-        dao = self.dao
-        seeds: list[Target] = []
-        n = self.cfg.budget.seed_targets_max
-        for t in dao.top_error_templates(n):
-            enr = dao.get_enrichment(t.template_id)
-            if enr is not None and enr.confirmed_severity == "FATAL":
-                seeds.append(Target(kind=FindingKind.FATAL_EVENT,
-                                    primary_template_id=t.template_id))
-            elif enr is not None and enr.is_root_cause_indicator:
-                seeds.append(Target(kind=FindingKind.ERROR_CASCADE,
-                                    primary_template_id=t.template_id,
-                                    line_no=t.first_line))
-            else:
-                seeds.append(Target(kind=FindingKind.GENERIC_ISSUE,
-                                    primary_template_id=t.template_id))
-        seeds = seeds[:n]
-        if dao.stages_missing_completion():
-            seeds.insert(0, Target(kind=FindingKind.MISSING_COMPLETION))
-        return seeds
 
     def _load_templates_from_dao(self) -> list:
         """Resume helper: the seeder reads templates from the DAO, but the

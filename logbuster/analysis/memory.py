@@ -305,6 +305,37 @@ class InMemoryEpisodicMemory(EpisodicMemory):
             ids.update(t.message_id_distribution)
         return ids
 
+    # --- causal-seeder reads (drop-in parity with ``EpisodicDAO``) -----
+    # Not on the ``EpisodicMemory`` ABC: these mirror the DAO's §7 seed
+    # surface so ``orchestration.seeding.Seeder`` is unit-testable with no
+    # DB. Each matches its SQLite sibling's ordering exactly so the seeder
+    # is backing-agnostic.
+
+    def all_templates(self) -> list[Template]:
+        return [self._templates[k] for k in sorted(self._templates)]
+
+    def top_error_templates(self, n: int) -> list[Template]:
+        errs = [t for t in self._templates.values() if t.is_error_template]
+        errs.sort(key=lambda t: (-t.event_count, t.template_id))
+        return errs[:max(0, n)]
+
+    def stages_missing_completion(self) -> list[StageInfo]:
+        # Truthiness is the only contract the seeder relies on (it emits a
+        # bare MISSING_COMPLETION target); the DAO returns storage ``Stage``,
+        # this returns the explicit ``StageInfo`` — both empty when nothing
+        # is known, matching ``file_meta``'s own missing-stage logic.
+        return [s for s in self._explicit_stages.values()
+                if not s.completed]
+
+    def first_severe_event_per_stage(self) -> list[Event]:
+        first: dict = {}                       # stage key -> first severe ev
+        for e in self._ordered:                # already line_no-ordered
+            if e.severity in _WARN_PLUS and e.stage not in first:
+                first[e.stage] = e
+        order = sorted(first,
+                       key=lambda k: (k is None, first[k].line_no))
+        return [first[k] for k in order]
+
 
 class InMemoryKnowledgeBase(KnowledgeBase):
     """A list of ``KBEntry`` indexed for the three §4.2 step-3 lookups. An
